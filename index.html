@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoC - attacker-controlled content</title>
+<style>
+  :root { font: 16px/1.5 system-ui, -apple-system, Roboto, sans-serif; }
+  body { margin: 0; padding: 0; background: #fff; color: #1a1a1a; }
+  .poc-banner {
+    background: #b00020; color: #fff; padding: 14px 16px; text-align: center;
+    font-weight: 700; font-size: 15px; letter-spacing: .2px;
+  }
+  .poc-sub { background: #fff3cd; color: #664d03; padding: 10px 16px;
+    text-align: center; font-size: 13px; border-bottom: 1px solid #e0cf8a; }
+  .wrap { max-width: 420px; margin: 0 auto; padding: 28px 22px; }
+  .brand { color: #d71920; font-size: 22px; font-weight: 800; text-align: center;
+    margin: 8px 0 24px; }
+  label { display: block; font-size: 13px; color: #555; margin: 16px 0 6px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px;
+    border: 1px solid #c7c7c7; border-radius: 6px; background: #fafafa; }
+  .btn { width: 100%; margin-top: 22px; padding: 13px; font-size: 16px;
+    font-weight: 700; color: #fff; background: #d71920; border: 0; border-radius: 6px; }
+  .note { margin-top: 18px; font-size: 12px; color: #888; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="poc-banner">⚠ PROOF OF CONCEPT — attacker-controlled web content</div>
+  <div class="poc-sub">This page is a security demonstration for an authorized vulnerability report. It is NOT a real login page and collects nothing.</div>
+  <div class="wrap">
+    <div class="brand">Canada Post</div>
+    <form onsubmit="return false;" autocomplete="off">
+      <label>Email</label>
+      <input type="email" placeholder="you@example.com" disabled>
+      <label>Password</label>
+      <input type="password" placeholder="••••••••" disabled>
+      <button type="button" class="btn"
+        onclick="alert('Proof of concept only. No data is collected or sent.');">
+        Sign in
+      </button>
+    </form>
+    <p class="note">
+      Illustrative phishing payload. A real attacker would render a convincing
+      sign-in form here; it appears inside the genuine Canada Post app, beneath
+      its "Canada Post" header. Fields are disabled and submit does nothing.
+    </p>
+  </div>
+</body>
+</html>
